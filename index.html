@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Esmeraldas del Saber Financiero — Coscuez, Boyacá</title>
+<link rel="icon" href="data:;base64,iVBORw0KGgo="> <!-- placeholder -->
+<style>
+  /* ====== Variables de color ====== */
+  :root{
+    --bg:#07110f;           /* fondo muy oscuro */
+    --card:#0f1716;         /* tarjetas */
+    --emerald:#007a4a;      /* verde esmeralda (oscuro) */
+    --emerald-bright:#00c06b;
+    --gold:#c9a75a;
+    --muted:#bfc7c4;
+    --glass: rgba(255,255,255,0.03);
+    --accent-shadow: 0 8px 30px rgba(0,200,107,0.06);
+  }
+
+  /* ====== Reset y base ====== */
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family: "Inter", "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background: linear-gradient(180deg,var(--bg), #05100f 140%);
+    color: #e8efec;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    line-height:1.6;
+    scroll-behavior:smooth;
+  }
+
+  /* ====== Header ====== */
+  header{
+    background: linear-gradient(135deg, rgba(0,122,74,0.95), rgba(8,80,52,0.95));
+    padding:44px 20px;
+    text-align:center;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.45);
+    position:sticky;
+    top:0;
+    z-index:60;
+  }
+  .topline{
+    display:flex;
+    gap:12px;
+    align-items:center;
+    justify-content:center;
+    margin-bottom:8px;
+  }
+  .logo {
+    width:46px;
+    height:46px;
+    border-radius:8px;
+    background:linear-gradient(180deg,var(--emerald),var(--emerald-bright));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:700;
+    color:#04130e;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+  }
+  header h1{
+    margin:0;
+    font-size:clamp(1.4rem,2.2vw,2rem);
+    color:var(--gold);
+    letter-spacing:0.6px;
+  }
+  header p{ margin:8px 0 0; color:var(--muted); font-size:0.95rem }
+
+  /* ====== Nav ====== */
+  nav{
+    display:flex;
+    gap:12px;
+    justify-content:center;
+    padding:12px 10px;
+    background:linear-gradient(180deg, rgba(0,0,0,0.15), transparent);
+    border-bottom:1px solid rgba(255,255,255,0.02);
+    position:sticky;
+    top:88px;
+    z-index:50;
+  }
+  nav a{
+    color:var(--muted);
+    text-decoration:none;
+    padding:8px 12px;
+    border-radius:8px;
+    transition:all .22s ease;
+    font-weight:600;
+    font-size:0.95rem;
+  }
+  nav a:hover{ color:var(--emerald-bright); transform:translateY(-3px); }
+
+  /* ====== Layout ====== */
+  main{ max-width:1100px; margin:36px auto; padding:0 18px 72px; }
+  section.card{
+    background:linear-gradient(180deg,var(--card), rgba(255,255,255,0.015));
+    border-radius:14px;
+    padding:28px;
+    margin-bottom:28px;
+    box-shadow: var(--accent-shadow);
+    border: 1px solid rgba(255,255,255,0.03);
+    overflow:visible;
+    opacity:0;
+    transform: translateY(18px);
+    transition: all 600ms cubic-bezier(.2,.9,.2,1);
+  }
+  section.card.visible{ opacity:1; transform:none }
+
+  .lead{
+    display:flex;
+    gap:18px;
+    align-items:center;
+    flex-wrap:wrap;
+  }
+  .lead .thumb{
+    width:160px;
+    min-width:120px;
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 10px 30px rgba(0,0,0,0.6);
+    border: 1px solid rgba(255,255,255,0.03);
+  }
+  .lead .thumb img{ display:block; width:100%; height:100%; object-fit:cover; transition:transform .6s ease }
+  .lead .thumb:hover img{ transform:scale(1.06) }
+  .lead .text{ flex:1; min-width:220px }
+
+  h2{ margin-top:0; color:var(--emerald-bright); font-size:1.25rem }
+  p{ color:var(--muted); margin:0 0 12px 0; }
+
+  /* ====== Accordion (conceptos) ====== */
+  .accordion{ margin-top:8px; display:grid; gap:12px }
+  .acc-item{
+    background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));
+    border-radius:10px;
+    overflow:hidden;
+    border:1px solid rgba(255,255,255,0.03);
+  }
+  .acc-head{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:14px 16px;
+    cursor:pointer;
+    user-select:none;
+  }
+  .acc-head h3{
+    margin:0;
+    font-size:1rem;
+    color:var(--gold);
+    letter-spacing:0.3px;
+  }
+  .acc-head small{ color:var(--muted); margin-left:6px; font-weight:600 }
+  .acc-icon{
+    margin-left:auto;
+    width:34px;height:34px;border-radius:8px;
+    display:grid;place-items:center;background:var(--glass);
+    transition:transform .28s ease, background .28s;
+  }
+  .acc-icon svg{ fill:var(--emerald-bright) }
+  .acc-body{
+    max-height:0; padding:0 16px; overflow:hidden;
+    transition: max-height .42s ease, padding .32s ease;
+    border-top:1px dashed rgba(255,255,255,0.03);
+  }
+  .acc-body.open{ padding:16px; max-height:420px }
+
+  .gloss-example{ background: rgba(255,255,255,0.02); padding:10px; border-radius:8px; color:var(--muted); font-size:0.95rem }
+
+  /* ====== Quick facts panel ====== */
+  .facts{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-top:12px;
+  }
+  .fact{
+    background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));
+    padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);
+    min-width:140px;color:var(--muted);
+  }
+  .fact strong{display:block;color:var(--emerald-bright); font-size:1.05rem }
+
+  /* ====== Quiz styling ====== */
+  .quiz-container{
+    display:block;
+    background: linear-gradient(180deg, rgba(0,0,0,0.35), rgba(0,0,0,0.4));
+    border-radius:12px;
+    padding:18px;
+    border: 1px solid rgba(0,200,107,0.06);
+  }
+  .q-block{ margin-bottom:14px; padding:12px; border-radius:8px; background:rgba(255,255,255,0.01) }
+  .q-block.correct{ border:1px solid rgba(0,200,107,0.22); box-shadow:0 8px 18px rgba(0,200,107,0.04) }
+  .q-block.wrong{ border:1px solid rgba(255,80,80,0.12) }
+  .q-block .question{ color:var(--emerald-bright); font-weight:700 }
+  .options label{ display:block; margin:8px 0; cursor:pointer; padding:8px 10px; border-radius:8px;
+    transition:background .16s, transform .12s; background:transparent; border:1px solid rgba(255,255,255,0.02) }
+  .options input{ margin-right:10px }
+  .options label:hover{ transform:translateX(6px); background: rgba(0,200,107,0.02) }
+  .submit-row{ display:flex; gap:12px; align-items:center; margin-top:12px; flex-wrap:wrap }
+  .btn{
+    background:linear-gradient(180deg,var(--emerald),var(--emerald-bright));
+    color:#062016; padding:10px 14px; border-radius:10px; border:none; cursor:pointer; font-weight:700;
+    box-shadow: 0 8px 22px rgba(0,200,107,0.08);
+  }
+  .btn.ghost{ background:transparent; color:var(--muted); border:1px solid rgba(255,255,255,0.03) }
+
+  #result{ margin-top:14px; padding:12px 14px; border-radius:10px; background:rgba(0,0,0,0.35);
+    color:var(--emerald-bright); font-weight:700; text-align:center; border:1px solid rgba(0,200,107,0.06) }
+
+  /* ====== Footer ====== */
+  footer{
+    margin-top:28px;
+    padding:24px 18px;
+    text-align:center;
+    color:var(--muted);
+    font-size:0.95rem;
+    border-top:1px solid rgba(255,255,255,0.02);
+  }
+
+  /* ====== Responsive tweaks ====== */
+  @media (max-width:880px){
+    .lead{ flex-direction:column; align-items:flex-start }
+    .lead .thumb{ width:100%; min-width:unset }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="topline">
+    <div class="logo">ES</div>
+  </div>
+  <h1>Esmeraldas del Saber Financiero</h1>
+  <p>Proyecto educativo — Coscuez (San Pablo de Borbur), Boyacá · Educación Financiera para jóvenes de grado 9°</p>
+  <p style="margin-top:10px;">
+    <a class="link" href="https://www.sena.edu.co" target="_blank" style="color:var(--muted); text-decoration:none; margin-right:12px;">SENA</a>
+    <a class="link" href="https://www.mineducacion.gov.co" target="_blank" style="color:var(--muted); text-decoration:none; margin-right:12px;">MEN</a>
+    <a class="link" href="https://www.banrep.gov.co/educacion-financiera" target="_blank" style="color:var(--muted); text-decoration:none;">Banco de la República (educación financiera)</a>
+  </p>
+</header>
+
+<nav>
+  <a href="#contexto">Contexto</a>
+  <a href="#problema">Problema</a>
+  <a href="#objetivos">Objetivos</a>
+  <a href="#importancia">Importancia</a>
+  <a href="#conceptos">Conceptos</a>
+  <a href="#recomendaciones">Recomendaciones</a>
+  <a href="#quiz">Quiz</a>
+</nav>
+
+<main>
+  <!-- CONTEXTO -->
+  <section id="contexto" class="card">
+    <div class="lead">
+      <div class="thumb" aria-hidden="true">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/8/86/Boyac%C3%A1_-_Colombia.jpg" alt="Paisaje de Boyacá. Coscuez - San Pablo de Borbur">
+      </div>
+      <div class="text">
+        <h2>Contexto local — Coscuez</h2>
+        <p>
+          Coscuez es una vereda destacada por la extracción de esmeraldas dentro del municipio de San Pablo de Borbur (Boyacá).
+          La minería de esmeraldas ha sido por décadas la fuente principal de ingreso para familias locales; sin embargo, la irregularidad de ingresos y la falta de formación financiera influyen negativamente en la capacidad de planificación y ahorro.
+        </p>
+        <div class="facts" aria-hidden="true">
+          <div class="fact"><strong>Actividad</strong><small>Minería de esmeraldas</small></div>
+          <div class="fact"><strong>Población</strong><small>Comunidades rurales</small></div>
+          <div class="fact"><strong>Meta</strong><small>Fortalecer educación financiera</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEMA -->
+  <section id="problema" class="card">
+    <h2>Problema de investigación</h2>
+    <p>
+      Pregunta central: <em>¿Cómo afecta la falta de educación financiera en los estudiantes de grado 9° de la Institución Educativa Santa Bárbara (Coscuez) en su capacidad para administrar los ingresos generados por la actividad minera?</em>
+    </p>
+    <p>
+      La carencia de conceptos financieros básicos —como presupuesto, ahorro e inversión— y la exposición a ingresos variables aumentan la vulnerabilidad económica de las familias mineras.
+    </p>
+  </section>
+
+  <!-- OBJETIVOS -->
+  <section id="objetivos" class="card">
+    <h2>Objetivos del proyecto</h2>
+    <ul>
+      <li><strong>General:</strong> Analizar y proponer estrategias educativas que mejoren la gestión del dinero en jóvenes de Coscuez.</li>
+      <li>Diagnosticar el nivel de conocimientos financieros en estudiantes de grado 9°.</li>
+      <li>Diseñar una propuesta digital (esta página) para enseñar ahorro, presupuesto e inversión de forma contextualizada.</li>
+      <li>Fomentar prácticas de ahorro colectivo y planificación familiar en la comunidad minera.</li>
+    </ul>
+  </section>
+
+  <!-- IMPORTANCIA -->
+  <section id="importancia" class="card">
+    <h2>Importancia</h2>
+    <div class="lead">
+      <div class="thumb">
+        <img src="https://cdn.pixabay.com/photo/2017/03/02/12/42/mine-2111633_1280.jpg" alt="Actividad minera - Coscuez">
+      </div>
+      <div class="text">
+        <p>
+          La educación financiera es una palanca para el desarrollo local: permite planear cuando los ingresos son variables, evita el uso de créditos informales y promueve inversiones que pueden diversificar la economía familiar (agricultura, emprendimientos, educación).
+        </p>
+        <p>
+          Con formación adecuada, los jóvenes pueden transformar ingresos temporales en capital para proyectos sostenibles que beneficien a toda la vereda.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONCEPTOS: ACCORDION -->
+  <section id="conceptos" class="card">
+    <h2>Conceptos clave (haz clic para desplegar)</h2>
+    <div class="accordion" id="accordion">
+      <!-- Presupuesto -->
+      <article class="acc-item">
+        <div class="acc-head" data-target="acc1" role="button" aria-expanded="false">
+          <div>
+            <h3>Presupuesto</h3>
+            <small>Planifica ingresos y gastos</small>
+          </div>
+          <div class="acc-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 16l-6-6h12z"/></svg>
+          </div>
+        </div>
+        <div id="acc1" class="acc-body" aria-hidden="true">
+          <p class="gloss-example">
+            <strong>Definición:</strong> Un presupuesto es un plan que compara los ingresos (lo que entra) con los gastos (lo que sale) en un período determinado. En Coscuez esto puede ser semanal o mensual según la frecuencia de ventas de esmeraldas.
+          </p>
+          <p>
+            <strong>Ejemplo aplicado:</strong> Si una familia recibe ingresos variables por la venta de esmeraldas, se recomienda estimar un ingreso promedio mensual conservador y priorizar gastos esenciales (alimentos, salud, vivienda). Asigna una fracción para ahorro e inversión productiva.
+          </p>
+        </div>
+      </article>
+
+      <!-- Ahorro -->
+      <article class="acc-item">
+        <div class="acc-head" data-target="acc2" role="button" aria-expanded="false">
+          <div>
+            <h3>Ahorro</h3>
+            <small>Reserva para imprevistos y metas</small>
+          </div>
+          <div class="acc-icon"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 16l-6-6h12z"/></svg></div>
+        </div>
+        <div id="acc2" class="acc-body" aria-hidden="true">
+          <p class="gloss-example"><strong>Definición:</strong> Parte del ingreso reservado para emergencias, educación o inversión futura.</p>
+          <p>
+            <strong>Consejo local:</strong> Para Coscuez se recomienda un fondo de emergencia equivalente a 3 meses de gastos básicos. Si la entrada de dinero es irregular, fijar un porcentaje (p. ej. 10-20%) de cada ingreso extraordinario que entre por venta de mineral.
+          </p>
+        </div>
+      </article>
+
+      <!-- Inversión -->
+      <article class="acc-item">
+        <div class="acc-head" data-target="acc3" role="button" aria-expanded="false">
+          <div>
+            <h3>Inversión</h3>
+            <small>Hacer crecer el dinero</small>
+          </div>
+          <div class="acc-icon"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 16l-6-6h12z"/></svg></div>
+        </div>
+        <div id="acc3" class="acc-body" aria-hidden="true">
+          <p class="gloss-example"><strong>Definición:</strong> Usar recursos para adquirir activos o iniciar proyectos que generen un rendimiento.</p>
+          <p>
+            <strong>Aplicación práctica:</strong> En comunidades mineras, diversificar invirtiendo en pequeñas actividades (por ejemplo, cultivo, crianza, emprendimientos locales). Evalúa riesgos y empieza con montos pequeños; prioriza inversiones con utilidad local y demanda sostenida.
+          </p>
+        </div>
+      </article>
+
+      <!-- Crédito -->
+      <article class="acc-item">
+        <div class="acc-head" data-target="acc4" role="button" aria-expanded="false">
+          <div>
+            <h3>Crédito</h3>
+            <small>Préstamos con condiciones</small>
+          </div>
+          <div class="acc-icon"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 16l-6-6h12z"/></svg></div>
+        </div>
+        <div id="acc4" class="acc-body" aria-hidden="true">
+          <p class="gloss-example"><strong>Definición:</strong> Dinero prestado que debe ser devuelto con un costo adicional (interés).</p>
+          <p>
+            <strong>Recomendación:</strong> Evitar créditos de prestamistas informales. Si se solicita crédito, calcular capacidad de pago y preferir instituciones formales. Un crédito bien usado puede financiar equipos o mejoras productivas; uno mal usado puede causar endeudamiento crónico.
+          </p>
+        </div>
+      </article>
+
+      <!-- Fondo de emergencia -->
+      <article class="acc-item">
+        <div class="acc-head" data-target="acc5" role="button" aria-expanded="false">
+          <div>
+            <h3>Fondo de emergencia</h3>
+            <small>Colchón ante imprevistos</small>
+          </div>
+          <div class="acc-icon"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 16l-6-6h12z"/></svg></div>
+        </div>
+        <div id="acc5" class="acc-body" aria-hidden="true">
+          <p class="gloss-example"><strong>Definición:</strong> Reserva líquida para enfrentar gastos inesperados (accidentes, enfermedades, paros en la mina).</p>
+          <p>
+            Mantener este fondo en una cuenta segura, accesible y separada del dinero destinado al gasto diario. Idealmente cubrir entre 3 y 6 meses de gastos básicos.
+          </p>
+        </div>
+      </article>
+
+      <!-- Consumo responsable -->
+      <article class="acc-item">
+        <div class="acc-head" data-target="acc6" role="button" aria-expanded="false">
+          <div>
+            <h3>Consumo responsable</h3>
+            <small>Priorizar necesidades</small>
+          </div>
+          <div class="acc-icon"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 16l-6-6h12z"/></svg></div>
+        </div>
+        <div id="acc6" class="acc-body" aria-hidden="true">
+          <p class="gloss-example"><strong>Definición:</strong> Decidir compras según necesidades y prioridades, evitando gastos impulsivos.</p>
+          <p>
+            En contextos con ingresos variables, el consumo responsable ayuda a que no se agoten los recursos en periodos de alta liquidez; planificar compras importantes y evitar endeudarse por impulso.
+          </p>
+        </div>
+      </article>
+
+      <!-- Puntaje crediticio -->
+      <article class="acc-item">
+        <div class="acc-head" data-target="acc7" role="button" aria-expanded="false">
+          <div>
+            <h3>Puntaje crediticio</h3>
+            <small>Historial y confianza</small>
+          </div>
+          <div class="acc-icon"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 16l-6-6h12z"/></svg></div>
+        </div>
+        <div id="acc7" class="acc-body" aria-hidden="true">
+          <p class="gloss-example"><strong>Definición:</strong> Medida que usan las entidades para evaluar la probabilidad de repago.</p>
+          <p>
+            Mantener un buen comportamiento de pago construye confianza y facilita acceso a créditos con mejores condiciones. Registrar pagos y evitar moras.
+          </p>
+        </div>
+      </article>
+
+      <!-- Diversificación -->
+      <article class="acc-item">
+        <div class="acc-head" data-target="acc8" role="button" aria-expanded="false">
+          <div>
+            <h3>Diversificación</h3>
+            <small>Reducir riesgos</small>
+          </div>
+          <div class="acc-icon"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 16l-6-6h12z"/></svg></div>
+        </div>
+        <div id="acc8" class="acc-body" aria-hidden="true">
+          <p class="gloss-example"><strong>Definición:</strong> Distribuir recursos en varias opciones para no depender de una sola fuente de ingreso.</p>
+          <p>
+            Para Coscuez, diversificar significa combinar ingresos mineros con pequeñas actividades agrícolas, comercio o servicios; así se reduce la vulnerabilidad ante caídas en el precio del mineral.
+          </p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- RECOMENDACIONES -->
+  <section id="recomendaciones" class="card">
+    <h2>Recomendaciones prácticas</h2>
+    <ul>
+      <li>Implementar talleres periódicos en la Institución Educativa Santa Bárbara sobre presupuesto y ahorro.</li>
+      <li>Crear fondos de ahorro comunitarios supervisados por la comunidad o la cooperativa local.</li>
+      <li>Registrar diariamente los ingresos y gastos —puede ser una libreta simple o una hoja de cálculo básica—.</li>
+      <li>Incentivar proyectos productivos pequeños con capital semilla controlado y asesoría técnica.</li>
+      <li>Buscar articulación con el SENA para capacitaciones técnicas y empresariales locales.</li>
+    </ul>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="card">
+    <h2>Quiz interactivo — Pon a prueba lo aprendido</h2>
+
+    <div class="quiz-container" id="quizContainer" aria-live="polite"></div>
+
+    <div class="submit-row" style="margin-top:8px;">
+      <button id="checkBtn" class="btn">Calcular resultado</button>
+      <button id="resetBtn" class="btn ghost">Reiniciar</button>
+    </div>
+
+    <div id="result" role="status" aria-atomic="true" style="display:none"></div>
+  </section>
+</main>
+
+<footer>
+  <div style="max-width:880px; margin:0 auto">
+    <p style="margin:0 0 8px 0"><strong>Esmeraldas del Saber Financiero</strong> — Proyecto SENA / Institución Educativa Santa Bárbara · Coscuez, San Pablo de Borbur (Boyacá)</p>
+    <p style="margin:0; color:var(--muted)">Haz clic en los términos para ampliar su explicación. Las imágenes se cargan desde fuentes libres (Pixabay / Wikimedia).</p>
+  </div>
+</footer>
+
+<script>
+  /* ============================
+     APARIENCIA AL SCROLL (intersection observer)
+     ============================ */
+  const cards = document.querySelectorAll('.card');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e=>{
+      if(e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, {threshold:0.12});
+  cards.forEach(c=>obs.observe(c));
+
+  /* ============================
+     ACCORDION (accordion-like custom)
+     ============================ */
+  const heads = document.querySelectorAll('.acc-head');
+  heads.forEach(h=>{
+    h.addEventListener('click', ()=>{
+      const targetId = h.getAttribute('data-target');
+      const body = document.getElementById(targetId);
+      const isOpen = body.classList.contains('open');
+
+      // close all
+      document.querySelectorAll('.acc-body').forEach(b=>{
+        b.classList.remove('open');
+        b.setAttribute('aria-hidden','true');
+        b.previousElementSibling.setAttribute('aria-expanded','false');
+      });
+
+      if(!isOpen){
+        body.classList.add('open');
+        body.setAttribute('aria-hidden','false');
+        h.setAttribute('aria-expanded','true');
+      }
+    });
+  });
+
+  /* ============================
+     QUIZ: datos + UI
+     ============================ */
+  const quizData = [
+    {
+      q: "¿Cuál es la principal razón para tener un presupuesto en Coscuez?",
+      opts: [
+        "Planificar el uso de ingresos variables de la minería",
+        "Para pedir más préstamos",
+        "Para comparar precios de esmeraldas"
+      ],
+      correct: 0,
+      explain: "Un presupuesto ayuda a planificar y priorizar gastos cuando los ingresos son irregulares."
+    },
+    {
+      q: "¿Qué se recomienda guardar en un fondo de emergencia?",
+      opts: ["Dinero para imprevistos (salud, accidentes, paros)", "Dinero para vacaciones", "Dinero para juegos"],
+      correct: 0,
+      explain: "El fondo de emergencia cubre gastos inesperados y protege la estabilidad familiar."
+    },
+    {
+      q: "¿Qué representa la diversificación para una familia minera?",
+      opts: ["Tener varias fuentes de ingreso (agricultura, comercio, minería)", "Concentrar todo en la minería", "Vender la casa"],
+      correct: 0,
+      explain: "Diversificar reduce riesgos si cambia el precio o la producción minera."
+    },
+    {
+      q: "¿Por qué evitar créditos informales?",
+      opts: ["Porque suelen tener condiciones y tasas perjudiciales", "Porque son rápidos", "Porque no requieren papeles"],
+      correct: 0,
+      explain: "Los créditos informales pueden implicar tasas elevadas y prácticas abusivas."
+    },
+    {
+      q: "¿Qué práctica ayuda a mejorar el puntaje crediticio?",
+      opts: ["Pagar a tiempo las obligaciones y evitar mora", "Solicitar muchos créditos", "No usar cuentas bancarias"],
+      correct: 0,
+      explain: "Pagar a tiempo demuestra responsabilidad y mejora el historial financiero."
+    },
+    {
+      q: "¿Qué porcentaje inicial se sugiere destinar al ahorro cuando los ingresos son variables?",
+      opts: ["10% - 20% de cada ingreso extra", "80% de todos los ingresos", "0% si se gana poco"],
+      correct: 0,
+      explain: "Reservar un porcentaje pequeño y constante ayuda a construir un fondo con el tiempo."
+    },
+    {
+      q: "¿Cuál es una inversión responsable para una comunidad rural?",
+      opts: ["Proyectos productivos locales con demanda comprobada", "Comprar tecnología cara sin planeación", "Invertir todo en un solo negocio riesgoso"],
+      correct: 0,
+      explain: "Las inversiones pequeñas y planificadas son más sostenibles en contextos rurales."
+    },
+    {
+      q: "¿Qué acción reduce el riesgo de gasto impulsivo?",
+      opts: ["Tener una lista y priorizar necesidades", "Ir de compras sin plan", "Pedir préstamos para compras"],
+      correct: 0,
+      explain: "Priorizar evita decisiones impulsivas que afectan el presupuesto."
+    },
+    {
+      q: "¿Cuál es la utilidad de registrar ingresos y gastos?",
+      opts: ["Conocer a dónde va el dinero y poder ajustar el presupuesto", "Hacer cuentas solo por curiosidad", "Para impresionar a otros"],
+      correct: 0,
+      explain: "El registro permite tomar decisiones informadas sobre ahorro y gasto."
+    },
+    {
+      q: "¿Qué debe buscar una persona antes de solicitar un crédito formal?",
+      opts: ["Tasas, plazos y capacidad de pago real", "Que sea rápido y sin evaluación", "Que sea del vecino"],
+      correct: 0,
+      explain: "Evaluar condiciones evita sobreendeudamiento y problemas futuros."
+    }
+  ];
+
+  const quizContainer = document.getElementById('quizContainer');
+
+  function renderQuiz(){
+    quizContainer.innerHTML = '';
+    quizData.forEach((item, idx)=>{
+      const qBlock = document.createElement('div');
+      qBlock.className = 'q-block';
+      qBlock.id = `q${idx}`;
+      qBlock.innerHTML = `
+        <p class="question">${idx+1}. ${item.q}</p>
+        <div class="options" role="radiogroup" aria-labelledby="q${idx}">
+          ${item.opts.map((o,i)=>`<label data-oid="${i}">
+            <input type="radio" name="q${idx}" value="${i}" aria-label="${o}"> ${o}
+          </label>`).join('')}
+        </div>
+        <div class="hint" style="margin-top:8px; display:none; color:var(--muted)">${item.explain}</div>
+      `;
+      quizContainer.appendChild(qBlock);
+    });
+  }
+
+  renderQuiz();
+
+  // helpers
+  function evaluate(){
+    let correctCount = 0;
+    quizData.forEach((item, idx)=>{
+      const qBlock = document.getElementById('q'+idx);
+      const selected = qBlock.querySelector('input[type="radio"]:checked');
+      const hint = qBlock.querySelector('.hint');
+      qBlock.classList.remove('correct','wrong');
+      hint.style.display = 'none';
+
+      if(selected){
+        const value = Number(selected.value);
+        if(value === item.correct){
+          correctCount++;
+          qBlock.classList.add('correct');
+        } else {
+          qBlock.classList.add('wrong');
+        }
+        hint.style.display = 'block';
+      } else {
+        qBlock.classList.add('wrong');
+        hint.style.display = 'block';
+      }
+    });
+
+    const resDiv = document.getElementById('result');
+    resDiv.style.display = 'block';
+    const pct = Math.round((correctCount / quizData.length) * 100);
+    let msg = `Obtuviste ${correctCount}/${quizData.length} — ${pct}%`;
+
+    // simple motivational messages
+    if(pct === 100) msg += " 🎉 Excelente: ya manejas conceptos clave.";
+    else if(pct >= 70) msg += " 👍 Muy bien — repasa algunos conceptos para asegurar todo.";
+    else if(pct >= 40) msg += " ✨ Va bien — revisa las definiciones desplegables para mejorar.";
+    else msg += " 🔎 Recomendado: repasar los conceptos y volver a intentar.";
+
+    resDiv.innerHTML = msg;
+    // scroll result into view
+    resDiv.scrollIntoView({behavior:'smooth', block:'center'});
+  }
+
+  // event listeners: buttons
+  document.getElementById('checkBtn').addEventListener('click', evaluate);
+  document.getElementById('resetBtn').addEventListener('click', ()=>{
+    // clear selections
+    document.querySelectorAll('.q-block input[type=radio]').forEach(i=>i.checked = false);
+    document.querySelectorAll('.q-block').forEach(q=>{ q.classList.remove('wrong','correct'); q.querySelector('.hint').style.display='none';});
+    const resDiv = document.getElementById('result'); resDiv.style.display='none'; resDiv.innerHTML='';
+    // scroll to top of quiz
+    document.getElementById('quiz').scrollIntoView({behavior:'smooth'});
+  });
+
+  /* Allow keyboard selection: label click toggles radio (default), fine */
+
+  /* Accessibility: enable opening first accordion on load */
+  window.addEventListener('load', ()=>{
+    // reveal first card as visible
+    document.querySelectorAll('.card').forEach(c=>c.classList.add('visible'));
+    // open first accordion for better guidance
+    const firstBody = document.getElementById('acc1');
+    if(firstBody){ firstBody.classList.add('open'); firstBody.setAttribute('aria-hidden','false'); firstBody.previousElementSibling.setAttribute('aria-expanded','true'); }
+  });
+
+</script>
+</body>
+</html>
